@@ -5,7 +5,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class ConditionPipe implements PipeTransform {
   transform(value: string): string {
-    if(value.trim() === '' || value === null || value === undefined) {
+    if(value.trim() === '') {
       return 'Expected an string';
     }
     console.log(value.trim().toLowerCase());
