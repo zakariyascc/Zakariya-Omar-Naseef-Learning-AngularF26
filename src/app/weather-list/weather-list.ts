@@ -5,9 +5,10 @@ import { inject } from '@angular/core';
 import { WeatherService } from '../services/weather';
 import { APP_CONFIG } from '../shared/config/app-config';
 import { DecimalPipe } from '@angular/common';
+import { Highlight } from '../directives/highlight';
 
 @Component({
-  imports: [WeatherListItem, DecimalPipe],
+  imports: [WeatherListItem, DecimalPipe, Highlight],
   selector: 'app-weather-list',
   styleUrl: './weather-list.scss',
   templateUrl: './weather-list.html',

@@ -3,9 +3,10 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 import { GuardService } from './services/guard';
 import { LoadingService } from './services/loading-service';
 import { ErrorService } from './services/error-service';
+import { Highlight } from './directives/highlight';
 
 @Component({
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, RouterLink, Highlight],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
