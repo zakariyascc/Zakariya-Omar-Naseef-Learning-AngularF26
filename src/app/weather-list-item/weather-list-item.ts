@@ -4,6 +4,7 @@ import { DecimalPipe, NgOptimizedImage, SlicePipe, TitleCasePipe, UpperCasePipe 
 import { RouterLink } from '@angular/router';
 import { ConditionPipe } from '../pipes/condition-pipe';
 import { WindSpeedPipe } from '../pipes/wind-speed-pipe';
+import { Confirm } from '../directives/confirm';
 
 @Component({
   imports: [
@@ -15,6 +16,7 @@ import { WindSpeedPipe } from '../pipes/wind-speed-pipe';
     ConditionPipe,
     WindSpeedPipe,
     UpperCasePipe,
+    Confirm
   ],
   selector: 'app-weather-list-item',
   styleUrl: './weather-list-item.scss',

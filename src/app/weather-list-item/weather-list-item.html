@@ -11,19 +11,6 @@
   <h2>{{weatherList().city | titlecase}}</h2>
   <p><strong>Temperature : </strong> {{weatherList().temperature | number: '1.0-1'}} C</p>
   <p><strong>Condition : </strong> {{weatherList().condition | condition | uppercase}}</p>
-  <!--
-  @switch (weatherList().condition){
-    @case ('Sunny') {<p><strong>Condition : </strong> {{weatherList().condition | condition}}</p>}
-    @case ('Clouds') {<p><strong>Condition : </strong> Cloudy</p>}
-    @case ('Rain') {<p><strong>Condition : </strong> Rainy</p>}
-    @case ('Clear') {<p><strong>Condition : </strong> Clear</p>}
-    @case ('Thunderstorm') {<p><strong>Condition : </strong> Thunderstorm</p>}
-    @case ('Drizzle') {<p><strong>Condition : </strong> Drizzle</p>}
-    @case ('Snow') {<p><strong>Condition : </strong> Snow</p>}
-    @case ('Atmosphere') {<p><strong>Condition : </strong> Atmosphere</p>}
-    @default {<p><strong>Condition : </strong> Other</p>}
-  }
-  -->
   <p><strong>Humidity :</strong> {{weatherList().humidity}}% </p>
   <p><strong>Wind Speed :</strong> {{weatherList().windSpeed | windSpeed:'Km/h'}}</p>
   @if (weatherList().description) {
@@ -34,7 +21,7 @@
   @if (expanded) {
     <p>{{weatherList().description | slice:0:5}}</p>
   }
-  <button type="button" (click)="remove()"> Remove </button>
+  <button type="button" appConfirm (confirmed)="remove()"> Remove </button>
   <a [routerLink]="['/weather', weatherList().id]"> View Details </a>
   <a [routerLink]="['/weather/update', weatherList().id]"> Update Weather</a>
 </div>
