@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { ConditionPipe } from '../pipes/condition-pipe';
 import { WindSpeedPipe } from '../pipes/wind-speed-pipe';
 import { Confirm } from '../directives/confirm';
+import { Highlight } from '../directives/highlight';
 
 @Component({
   imports: [
@@ -16,7 +17,13 @@ import { Confirm } from '../directives/confirm';
     ConditionPipe,
     WindSpeedPipe,
     UpperCasePipe,
-    Confirm
+    Confirm,
+  ],
+  hostDirectives: [
+    {
+      directive: Highlight,
+      inputs: ['appHighlight: highlight'],
+    },
   ],
   selector: 'app-weather-list-item',
   styleUrl: './weather-list-item.scss',

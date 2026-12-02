@@ -11,6 +11,7 @@
     }
     <app-weather-list-item
       [weatherList]="weather"
+      [highlight]="'#317fb0'"
       (opened)="onWeatherOpened($event)"
       (removeWeather)="removeWeather($event)">
     </app-weather-list-item>
