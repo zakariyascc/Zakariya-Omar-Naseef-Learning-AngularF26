@@ -1,0 +1,14 @@
+<div class="weather-card-whiteSmoke">
+  <h2> Saved Weather</h2>
+  @if(savedItems().length > 0){
+    <ul>
+      @for (item of savedItems(); track item.id){
+        <li>
+          <a [routerLink]="['/weather', item.id]">{{item.city}}</a>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p>Nothing save</p>
+  }
+</div>

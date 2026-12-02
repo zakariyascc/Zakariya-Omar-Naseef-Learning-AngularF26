@@ -1,5 +1,6 @@
 <div class="weather-card-whiteSmoke">
   @if (selectedWeather(); as w) {
+    <button type="button" (click)="onToggleSave()" [attr.aria-pressed]="isSaved()">{{ buttonLabel() }}</button>
     <article class="detail">
       <h2>{{w.city}}</h2>
       <p><strong>Temperature : </strong> {{w.temperature}} C</p>

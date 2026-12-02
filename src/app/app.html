@@ -26,6 +26,7 @@
     }
     <a routerLink="/weather" appHighlight>All Weather</a>
     <a routerLink="/add-weather" appHighlight>Add Weather</a>
+    <a routerLink="/save-weather" appHighlight>Saved Weather</a>
     <button type="button" (click)="toggleGuard()" [appHighlight]="'#ef2222'">
       {{ guardService.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
     </button>

@@ -22,6 +22,10 @@ export const routes: Routes = [
     loadComponent: () => import('./weather-detail/weather-detail').then(m => m.WeatherDetail),
   },
   {
+    path: 'save-weather',
+    loadComponent: () => import("./saved-weather/saved-weather").then(m => m.SavedWeather),
+  },
+  {
     path: '**',
     loadComponent: () => import('./page-not-found/page-not-found').then(m => m.PageNotFound),
   },
