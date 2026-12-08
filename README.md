@@ -83,3 +83,8 @@ Lifecycle
 2. It shows anguler destroy a component if it is moving to anoter component.
 
 ```
+```bash
+Angular Material
+HEX colour : #001525
+I think it will look good
+```
