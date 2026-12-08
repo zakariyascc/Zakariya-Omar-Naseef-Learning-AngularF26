@@ -1,67 +1,80 @@
 <div class="container">
   <div class="weather-form">
     @if (isEditMode()) {
-      <h2> Update Weather information</h2>
+      <h2>Update Weather information</h2>
     } @else {
-      <h2> Add New Weather </h2>
+      <h2>Add New Weather</h2>
     }
+
     <form [formGroup]="weatherForm" (ngSubmit)="onSubmit()">
-      <div>
-        <label for="city">City: </label>
-        <input #firstField type="text" name="city" id="city" formControlName="city" placeholder="City Name">
-        @if (weatherForm.controls.city.touched) {
-          @if (weatherForm.controls.city.hasError('required')) {
-            <p class="error"> City Name is required </p>
-          } @else if (weatherForm.controls.city.hasError('minlength')) {
-            <p class="error"> City Name is required least 2 character</p>
-          } @else if (weatherForm.controls.city.hasError('whitespace')){
-            <p class="error">City name cannot consist only of whitespace.</p>
+      <mat-form-field appearance="outline">
+        <mat-label>City</mat-label>
+        <input matInput #firstField type="text" name="city" id="city" formControlName="city" placeholder="City Name">
+        <mat-hint>Enter a city name</mat-hint>
+        @if (weatherForm.controls.city.hasError('required')) {
+          <mat-error>City Name is required</mat-error>
+        } @else if (weatherForm.controls.city.hasError('minlength')) {
+          <mat-error>City Name is required least 2 character</mat-error>
+        } @else if (weatherForm.controls.city.hasError('whitespace')) {
+          <mat-error>City name cannot consist only of whitespace.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Temperature</mat-label>
+        <input matInput type="number" name="temp" id="temp" formControlName="temperature" placeholder="Temperature">
+        <mat-hint>Value in C</mat-hint>
+        @if (weatherForm.controls.temperature.hasError('required')) {
+          <mat-error>Temperature Required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Condition</mat-label>
+        <mat-select name="con" id="con" formControlName="condition">
+          <mat-option value="Sunny">Sunny</mat-option>
+          <mat-option value="Cloudy">Cloudy</mat-option>
+          <mat-option value="Rainy">Rainy</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Humidity</mat-label>
+        <input matInput type="number" name="hum" id="hum" formControlName="humidity" placeholder="Humidity in numbers">
+        <mat-hint>Percentage 0% to 100%</mat-hint>
+        @if (weatherForm.controls.humidity.hasError('required')) {
+          <mat-error>Humidity Required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Wind Speed</mat-label>
+        <input matInput type="text" name="wSpeed" id="wSpeed" formControlName="windSpeed" placeholder="Wind Speed in numbers">
+        <mat-hint>Wind speed Km/H</mat-hint>
+        @if (weatherForm.controls.windSpeed.hasError('required')) {
+          <mat-error>Wind Speed Required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Description</mat-label>
+        <textarea matInput id="des" formControlName="description"></textarea>
+        <mat-hint>Optional notes about the forecast</mat-hint>
+      </mat-form-field>
+
+      @if (weatherForm.touched && weatherForm.hasError('tempRangeInvalid')) {
+        <p class="error">Temperature cannot be higher then Humidity</p>
+      }
+
+      <div class="form-actions">
+        <button matButton="filled" type="submit" [disabled]="weatherForm.invalid">
+          @if (isEditMode()) {
+            Update Weather
+          } @else {
+            Add Weather
           }
-        }
+        </button>
       </div>
-      <div>
-        <label for="temp">Temperature: </label>
-        <input type="number" name="temp" id="temp" formControlName="temperature" placeholder="Temperature">
-        @if (weatherForm.controls.temperature.touched && weatherForm.controls.temperature.hasError('required')) {
-          <p class="error"> Temperature Required</p>
-        }
-        @if(weatherForm.touched && weatherForm.hasError('tempRangeInvalid')){
-          <p class="error"> Temperature cannot be higher then Humidity</p>
-        }
-      </div>
-      <div>
-        <label for="con">Condition: </label>
-        <select name="con" id="con" formControlName="condition">
-          <option value="Sunny">Sunny</option>
-          <option value="Cloudy">Cloudy</option>
-          <option value="Rainy">Rainy</option>
-        </select>
-      </div>
-      <div>
-        <label for="hum">Humidity: </label>
-        <input type="number" name="hum" id="hum" formControlName="humidity" placeholder="Humidity in numbers">
-        @if (weatherForm.controls.humidity.touched && weatherForm.controls.humidity.hasError('required')) {
-          <p class="error"> Humidity Required</p>
-        }
-      </div>
-      <div>
-        <label for="wSpeed">Wind Speed: </label>
-        <input type="text" name="wSpeed" id="wSpeed" formControlName="windSpeed" placeholder="Wind Speed in numbers">
-        @if (weatherForm.controls.windSpeed.touched && weatherForm.controls.windSpeed.hasError('required')) {
-          <p class="error"> Wind Speed Required</p>
-        }
-      </div>
-      <div>
-        <label for="des">Description: </label>
-        <textarea type="number" name="hum" id="hum" formControlName="description"></textarea>
-      </div>
-      <button type="submit" [disabled]="weatherForm.invalid">
-        @if (isEditMode()){
-          Update Weather
-        } @else {
-          Add Weather
-        }
-      </button>
     </form>
   </div>
 </div>

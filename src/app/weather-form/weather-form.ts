@@ -8,9 +8,12 @@ import {
 } from '@angular/forms';
 import { WeatherService } from '../services/weather';
 import { Router } from '@angular/router';
+import { MatError, MatFormField, MatHint, MatInputModule, MatLabel } from '@angular/material/input';
+import { MatOption, MatSelect } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MatFormField, MatLabel, MatHint, MatError, MatSelect, MatOption, MatInputModule, MatButtonModule],
   selector: 'app-weather-form',
   styleUrl: './weather-form.scss',
   templateUrl: './weather-form.html',
@@ -25,19 +28,21 @@ export class WeatherForm {
 
   protected isEditMode = computed(() => this.id() !== undefined);
 
-  protected weatherForm = this.formBuilder.nonNullable.group({
-    id: this.weatherService.weatherList().length + 1,
-    city: ['', [Validators.required, Validators.minLength(2), noWhitespaceValidator()]],
-    temperature: [20, Validators.required],
-    condition: ['', Validators.required],
-    humidity: [50, Validators.required],
-    windSpeed: [10, Validators.required],
-    hasDescription: [false],
-    description: [''],
-  },
+  protected weatherForm = this.formBuilder.nonNullable.group(
     {
-      validators: [CompareTempAndHum()]
-    });
+      id: this.weatherService.weatherList().length + 1,
+      city: ['', [Validators.required, Validators.minLength(2), noWhitespaceValidator()]],
+      temperature: [20, Validators.required],
+      condition: ['', Validators.required],
+      humidity: [50, Validators.required],
+      windSpeed: [10, Validators.required],
+      hasDescription: [false],
+      description: [''],
+    },
+    {
+      validators: [CompareTempAndHum()],
+    },
+  );
 
   constructor() {
     // This wait till the form input exist in the dome.
@@ -52,7 +57,7 @@ export class WeatherForm {
           this.weatherForm.patchValue({
             ...weather,
             hasDescription: weather.hasDescription ?? false,
-            description: weather.description ?? ''
+            description: weather.description ?? '',
           });
         }
       }
@@ -66,12 +71,12 @@ export class WeatherForm {
     const newWeather = this.weatherForm.getRawValue();
     if (this.isEditMode()) {
       this.weatherService.updateWeather(newWeather);
-    }else {
+    } else {
       this.weatherService.addWeather(newWeather);
     }
 
     this.weatherForm.reset();
-    this.router.navigate(['/weather', newWeather.id])
+    this.router.navigate(['/weather', newWeather.id]);
   }
 
   protected readonly noWhitespaceValidator = noWhitespaceValidator;
