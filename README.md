@@ -87,4 +87,13 @@ Lifecycle
 Angular Material
 HEX colour : #001525
 I think it will look good
+
+Component used: 
+Slide Toggle (mat-slide-toggle) -> weather-detail.html
+Card (mat-card, mat-card-header, mat-card-title, mat-card-subtitle) -> weather-list-item.html
+Expention Panel (mat-accordion, mat-expansion-panel, mat-expansion-panel-header, mat-panel-title, mat-panel-description) -> weather-list-item.html
+Button (matButton) -> weather-list-item.html
+Progress Spinner (mat-spinner)->app.html
+
+
 ```

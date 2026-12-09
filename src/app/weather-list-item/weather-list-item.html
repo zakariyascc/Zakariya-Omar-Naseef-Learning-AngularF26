@@ -1,6 +1,7 @@
-<div
+<!--
+<mat-card
   [class.weather-card-whiteSmoke]= "Math.floor((weatherList().id - 1) / 2 ) % 2 === 0"
-  [class.weather-card-lightCyan] = "Math.floor((weatherList().id - 1)/ 2) % 2 !==0" >
+  [class.weather-card-lightCyan] = "Math.floor((weatherList().id - 1)/ 2) % 2 !==0"  appearance="outlined">
   @if (weatherList().condition == "Cloudy") {
     <img [ngSrc]="cloudyDayImage" alt="Cloudy Day" width="100" height="100">
   } @else if (weatherList().condition == "Rainy"){
@@ -8,20 +9,49 @@
   } @else if (weatherList().condition == "Sunny"){
     <img [ngSrc]="sunnyDayImage" alt="Cloudy Day" width="100" height="100">
   }
-  <h2>{{weatherList().city | titlecase}}</h2>
-  <p><strong>Temperature : </strong> {{weatherList().temperature | number: '1.0-1'}} C</p>
-  <p><strong>Condition : </strong> {{weatherList().condition | condition | uppercase}}</p>
-  <p><strong>Humidity :</strong> {{weatherList().humidity}}% </p>
-  <p><strong>Wind Speed :</strong> {{weatherList().windSpeed | windSpeed:'Km/h'}}</p>
+  <mat-card-header>{{weatherList().city | titlecase}}</mat-card-header>
+  <mat-card-content><strong>Temperature : </strong> {{weatherList().temperature | number: '1.0-1'}} C</mat-card-content>
+  <mat-card-content><strong>Condition : </strong> {{weatherList().condition | condition | uppercase}}</mat-card-content>
+  <mat-card-content><strong>Humidity :</strong> {{weatherList().humidity}}% </mat-card-content>
+  <mat-card-content><strong>Wind Speed :</strong> {{weatherList().windSpeed | windSpeed:'Km/h'}}</mat-card-content>
   @if (weatherList().description) {
-    <div (click)="toggle()"><strong>Has Description : yes</strong></div>
+    <mat-card-content (click)="toggle()"><strong>Has Description : yes</strong></mat-card-content>
   } @else {
-    <div><strong>Has Description : No</strong></div>
+    <mat-card-content><strong>Has Description : No</strong></mat-card-content>
   }
   @if (expanded) {
-    <p>{{weatherList().description | slice:0:5}}</p>
+    <mat-card-content>{{weatherList().description | slice:0:5}}</mat-card-content>
   }
-  <button type="button" appConfirm (confirmed)="remove()"> Remove </button>
-  <a [routerLink]="['/weather', weatherList().id]"> View Details </a>
-  <a [routerLink]="['/weather/update', weatherList().id]"> Update Weather</a>
-</div>
+  <mat-card-footer>
+    <button matButton="elevated" type="button" appConfirm (confirmed)="remove()">Delete</button>
+    <button matButton="elevated" [routerLink]="['/weather', weatherList().id]">Info</button>
+    <button matButton="elevated" [routerLink]="['/weather/update', weatherList().id]">Update</button>
+  </mat-card-footer>
+</mat-card>
+-->
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>{{weatherList().city | titlecase}}</mat-card-title>
+    <mat-card-subtitle><strong>Temperature : </strong> {{weatherList().temperature | number: '1.0-1'}} C</mat-card-subtitle>
+  </mat-card-header>
+  <mat-accordion>
+    <mat-expansion-panel (opened)="panelOpenState.set(true)" (closed)="panelOpenState.set(false)">
+      <mat-expansion-panel-header>
+        <mat-panel-title>Description</mat-panel-title>
+        <mat-panel-description>
+          {{panelOpenState() ? 'open' : 'closed'}}
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+      @if (weatherList().description != "") {
+        <p>{{weatherList().description | slice:0:5}}</p>
+      } @else {
+        <p>Sorry</p>
+      }
+    </mat-expansion-panel>
+  </mat-accordion>
+  <mat-card-actions align="end">
+    <button matButton="elevated" type="button" appConfirm (confirmed)="remove()">Delete</button>
+    <button matButton="elevated" [routerLink]="['/weather', weatherList().id]">Info</button>
+    <button matButton="elevated" [routerLink]="['/weather/update', weatherList().id]">Update</button>
+  </mat-card-actions>
+</mat-card>

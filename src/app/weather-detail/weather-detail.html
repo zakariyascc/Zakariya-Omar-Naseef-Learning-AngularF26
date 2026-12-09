@@ -1,6 +1,9 @@
 <div class="weather-card-whiteSmoke">
   @if (selectedWeather(); as w) {
-    <button type="button" (click)="onToggleSave()" [attr.aria-pressed]="isSaved()">{{ buttonLabel() }}</button>
+    <!--<button matButton type="button" (click)="onToggleSave()" [attr.aria-pressed]="isSaved()">
+      <mat-button-toggle>{{ buttonLabel() }}</mat-button-toggle>
+    </button>-->
+    <p><mat-slide-toggle (click)="onToggleSave()" [attr.aria-pressed]="isSaved()" >{{ buttonLabel() }}</mat-slide-toggle></p>
     <article class="detail">
       <h2>{{w.city}}</h2>
       <p><strong>Temperature : </strong> {{w.temperature}} C</p>

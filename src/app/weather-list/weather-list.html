@@ -7,11 +7,10 @@
     ) {
     @if (first) {
       <h3> {{count | number: '1.0-0'}} Weather item Showing</h3>
-      <button [appHighlight]="'#89b031'" (click)="addWeather()">Add Severe Weather Item</button>
+      <button [appHighlight]="'#89b031'" (click)="addWeather()">Add Weather Item</button>
     }
     <app-weather-list-item
       [weatherList]="weather"
-      [highlight]="'#317fb0'"
       (opened)="onWeatherOpened($event)"
       (removeWeather)="removeWeather($event)">
     </app-weather-list-item>

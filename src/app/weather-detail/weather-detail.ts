@@ -1,10 +1,10 @@
 import { Component, computed, inject, input, OnDestroy, OnInit } from '@angular/core';
 import { WeatherService } from '../services/weather';
-import { Weather } from '../shared/models/weather';
 import { SaveService } from '../services/save';
+import { MatSlideToggle, MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @Component({
-  imports: [],
+  imports: [MatSlideToggle, MatSlideToggleModule],
   selector: 'app-weather-detail',
   styleUrl: './weather-detail.scss',
   templateUrl: './weather-detail.html',
@@ -18,14 +18,13 @@ export class WeatherDetail implements OnInit, OnDestroy {
 
   id = input.required<string>();
 
-  protected selectedWeather = computed(() =>
-    this.weatherService.getWeatherById(this.weatherId()));
+  protected selectedWeather = computed(() => this.weatherService.getWeatherById(this.weatherId()));
 
   weatherId = computed(() => Number(this.id()));
 
-  isSaved = computed(()=> this.savedService.isSaved(this.weatherId()));
+  isSaved = computed(() => this.savedService.isSaved(this.weatherId()));
 
-  buttonLabel = computed(() => this.isSaved() ? 'Unsave' : 'save');
+  buttonLabel = computed(() => (this.isSaved() ? 'Save' : 'Unsave'));
 
   /**
    * constructor() {

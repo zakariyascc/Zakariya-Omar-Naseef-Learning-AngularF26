@@ -1,11 +1,31 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { Weather } from '../shared/models/weather';
 import { DecimalPipe, NgOptimizedImage, SlicePipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ConditionPipe } from '../pipes/condition-pipe';
 import { WindSpeedPipe } from '../pipes/wind-speed-pipe';
 import { Confirm } from '../directives/confirm';
-import { Highlight } from '../directives/highlight';
+import {MatIconModule } from '@angular/material/icon';
+import {
+  MatCard,
+  MatCardActions,
+  MatCardContent,
+  MatCardFooter,
+  MatCardHeader,
+  MatCardModule,
+  MatCardSubtitle,
+  MatCardTitle,
+} from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDividerModule } from '@angular/material/divider';
+import {
+  MatAccordion,
+  MatExpansionModule,
+  MatExpansionPanel,
+  MatExpansionPanelDescription,
+  MatExpansionPanelHeader,
+  MatExpansionPanelTitle,
+} from '@angular/material/expansion';
 
 @Component({
   imports: [
@@ -18,12 +38,23 @@ import { Highlight } from '../directives/highlight';
     WindSpeedPipe,
     UpperCasePipe,
     Confirm,
-  ],
-  hostDirectives: [
-    {
-      directive: Highlight,
-      inputs: ['appHighlight: highlight'],
-    },
+    MatCard,
+    MatCardHeader,
+    MatCardContent,
+    MatCardFooter,
+    MatButtonModule,
+    MatDividerModule,
+    MatIconModule,
+    MatCardTitle,
+    MatCardSubtitle,
+    MatCardActions,
+    MatCardModule,
+    MatAccordion,
+    MatExpansionPanel,
+    MatExpansionPanelHeader,
+    MatExpansionPanelTitle,
+    MatExpansionPanelDescription,
+    MatExpansionModule,
   ],
   selector: 'app-weather-list-item',
   styleUrl: './weather-list-item.scss',
@@ -48,6 +79,7 @@ export class WeatherListItem {
 
   removeWeather = output<number>();
 
+  readonly panelOpenState = signal(false);
   remove(): void {
     this.removeWeather.emit(this.weatherList().id);
   }
