@@ -1,4 +1,7 @@
-import { Directive, input, output } from '@angular/core';
+import { Directive, inject, input, output } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Directive({
   selector: '[appConfirm]',
@@ -7,6 +10,7 @@ import { Directive, input, output } from '@angular/core';
   },
 })
 export class Confirm {
+  private dialog = inject(MatDialog);
 
   protected readonly defaultMessage = 'are you sure you want to delete?';
 
@@ -16,8 +20,14 @@ export class Confirm {
 
   protected onClick(): void {
     const comfirmMessage = this.appConfirm() || this.defaultMessage;
-    if (window.confirm(comfirmMessage)) {
-      this.confirmed.emit();
-    }
+    this.dialog.open(ConfirmDialog, {
+      data: comfirmMessage,
+      width: '30%',
+    }).afterClosed().subscribe((result: boolean | undefined) => {
+      if(result === true){
+        this.confirmed.emit();
+      }
+    });
   }
+
 }

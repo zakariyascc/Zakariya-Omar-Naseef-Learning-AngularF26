@@ -1,4 +1,4 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { Weather } from '../shared/models/weather';
 import { DecimalPipe, NgOptimizedImage, SlicePipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -26,6 +26,7 @@ import {
   MatExpansionPanelHeader,
   MatExpansionPanelTitle,
 } from '@angular/material/expansion';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [
@@ -63,6 +64,8 @@ import {
 export class WeatherListItem {
   weatherList = input.required<Weather>();
 
+  private snackBar = inject(MatSnackBar);
+
   expanded = false;
 
   opened = output<Weather>();
@@ -82,5 +85,12 @@ export class WeatherListItem {
   readonly panelOpenState = signal(false);
   remove(): void {
     this.removeWeather.emit(this.weatherList().id);
+    this.show("Item removed");
+  }
+
+  protected show(message: string, duration = 3000): void {
+    this.snackBar.open(message, 'Close', {
+      duration,
+    });
   }
 }
