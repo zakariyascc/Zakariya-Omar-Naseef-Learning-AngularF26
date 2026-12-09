@@ -1,12 +1,12 @@
 <div class="container">
   @for (
-    weather of weatherList();
+    weather of pagedWeather();
     track weather.id;
     let count = $count;
     let first = $first;
     ) {
     @if (first) {
-      <h3> {{count | number: '1.0-0'}} Weather item Showing</h3>
+      <h3> {{count | number: '1.0-0'}} Weather Showing par page</h3>
       <button [appHighlight]="'#89b031'" (click)="addWeather()">Add Weather Item</button>
     }
     <app-weather-list-item
@@ -15,4 +15,11 @@
       (removeWeather)="removeWeather($event)">
     </app-weather-list-item>
   }
+  <mat-paginator [length]="totalWeather()"
+                 [pageIndex]="pageIndex()"
+                 [pageSize]="pageSize()"
+                 [pageSizeOptions]="[5, 10, 25, 100]"
+                 aria-label="Select page"
+                  (page)="onPageChange($event)">
+  </mat-paginator>
 </div>

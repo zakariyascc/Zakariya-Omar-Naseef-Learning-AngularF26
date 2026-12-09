@@ -93,12 +93,61 @@ export class WeatherService {
      * @param const city array
      */
     const city = [
+      // Ontario (ON)
       'Windsor,ON,CA',
       'Toronto,ON,CA',
-      'London,ON,CA',
       'Ottawa,ON,CA',
-      'Montreal,ON,CA',
-      'Vancouver,ON,CA'
+      'Mississauga,ON,CA',
+      'Brampton,ON,CA',
+      'Hamilton,ON,CA',
+      'London,ON,CA',
+      'Markham,ON,CA',
+      'Vaughan,ON,CA',
+      'Kitchener,ON,CA',
+      'Waterloo,ON,CA',
+      'Kingston,ON,CA',
+      'Sudbury,ON,CA',
+      'Thunder Bay,ON,CA',
+
+      // Quebec (QC)
+      'Montreal,QC,CA',
+      'Quebec City,QC,CA',
+      'Laval,QC,CA',
+      'Gatineau,QC,CA',
+      'Longueuil,QC,CA',
+      'Sherbrooke,QC,CA',
+
+      // British Columbia (BC)
+      'Vancouver,BC,CA',
+      'Surrey,BC,CA',
+      'Burnaby,BC,CA',
+      'Richmond,BC,CA',
+      'Victoria,BC,CA',
+      'Kelowna,BC,CA',
+      'Abbotsford,BC,CA',
+
+      // Alberta (AB)
+      'Calgary,AB,CA',
+      'Edmonton,AB,CA',
+      'Red Deer,AB,CA',
+      'Lethbridge,AB,CA',
+      'Fort McMurray,AB,CA',
+
+      // Prairies & Atlantic
+      'Winnipeg,MB,CA',
+      'Brandon,MB,CA',
+      'Saskatoon,SK,CA',
+      'Regina,SK,CA',
+      'Halifax,NS,CA',
+      'Moncton,NB,CA',
+      'Fredericton,NB,CA',
+      'Saint John,NB,CA',
+      'Charlottetown,PE,CA',
+
+      // Territories
+      'Whitehorse,YT,CA',
+      'Yellowknife,NT,CA',
+      'Iqaluit,NU,CA'
     ];
     city.forEach((city, index) => {
 
