@@ -4,35 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Weather App</title>
-  <!--<link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Geist:wght@100..900&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">-->
 </head>
 <body>
 <div>
-  <h1>{{ title }}</h1>
-  <nav class="nav-bar">
-    @if(errorService.errorMessage(); as erM){
-      <div>
-        <p>Error: {{ erM }}</p>
-        <button (click)="errorService.clearErrorMessage()">Clear</button>
-      </div>
-    }
-    @if(loadingService.isLoading()){
-      <div class="loading">
-        <mat-spinner></mat-spinner>
-      </div>
-    }
-    <a routerLink="/weather" appHighlight>All Weather</a>
-    <a routerLink="/add-weather" appHighlight>Add Weather</a>
-    <a routerLink="/save-weather" appHighlight>Saved Weather</a>
-    <button type="button" (click)="toggleGuard()" [appHighlight]="'#ef2222'">
-      {{ guardService.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
-    </button>
-  </nav>
+  <mat-sidenav-container>
+    <mat-sidenav mode="over">
+      <mat-nav-list>
+        <a mat-list-item routerLink="/weather" appHighlight (click)="closeSidebar()">All Weather</a>
+        <a mat-list-item routerLink="/add-weather" appHighlight (click)="closeSidebar()">Add Weather</a>
+        <a mat-list-item routerLink="/save-weather" appHighlight (click)="closeSidebar()">Saved Weather</a>
+      </mat-nav-list>
+    </mat-sidenav>
+    <mat-sidenav-container>
+      <mat-toolbar color="primary" class="app-toolbar">
+        @if (isHandset()) {
+          <button
+            matIconButton
+            type="button"
+            aria-label="Toggle navigation menu"
+            (click)="openSidebar()"
+          >
+            <mat-icon>menu</mat-icon>
+          </button>
+        }
+        <h1>{{ title }}</h1>
+        @if (!isHandset()) {
+          <nav class="nav-bar">
+            @if (errorService.errorMessage(); as erM) {
+              <div>
+                <p>Error: {{ erM }}</p>
+                <button (click)="errorService.clearErrorMessage()">Clear</button>
+              </div>
+            }
+            @if (loadingService.isLoading()) {
+              <div class="loading">
+                <mat-spinner></mat-spinner>
+              </div>
+            }
+            <a routerLink="/weather" appHighlight>All Weather</a>
+            <a routerLink="/add-weather" appHighlight>Add Weather</a>
+            <a routerLink="/save-weather" appHighlight>Saved Weather</a>
+            <button type="button" (click)="toggleGuard()" [appHighlight]="'#ef2222'">
+              {{ guardService.guardEnabled() ? 'Unlock Editing' : 'Lock Editing' }}
+            </button>
+          </nav>
+        }
+      </mat-toolbar>
+    </mat-sidenav-container>
+  </mat-sidenav-container>
   <router-outlet/>
 </div>
-<!--<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>-->
 </body>
 </html>

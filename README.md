@@ -94,6 +94,6 @@ Card (mat-card, mat-card-header, mat-card-title, mat-card-subtitle) -> weather-l
 Expention Panel (mat-accordion, mat-expansion-panel, mat-expansion-panel-header, mat-panel-title, mat-panel-description) -> weather-list-item.html
 Button (matButton) -> weather-list-item.html
 Progress Spinner (mat-spinner)->app.html
-
-
+![Screenshot 2026-12-09 at 1.30.37 AM.png](../../../Desktop/Screenshot%202026-12-09%20at%201.30.37%E2%80%AFAM.png)
+![Screenshot 2026-12-09 at 1.30.37 AM.png](../../../Desktop/Screenshot%202026-12-09%20at%201.30.37%E2%80%AFAM.png)
 ```
